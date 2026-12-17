@@ -21,4 +21,4 @@ The included Python MCP server runs locally over standard input and output. Shar
 
 Authorized lookups send MCP requests and their arguments to `https://mcp.hokio.top/mcp`. Device status and Public URL, Webhook and WebSocket details are visible to your assistant. These tools are read-only. Use `disconnect_workspace` to clear the local session. This leaves shared links running.
 
-[Setup instructions](https://hokio.dev/#hokio-share) · [Privacy](https://hokio.dev/privacy) · [Source and support](https://github.com/m-nader90/hokio-share)
+[Setup instructions](https://hokio.dev/#hokio-share) · [Privacy](https://hokio.dev/privacy) · [Source and support](https://github.com/HokioDev/hokio-share)

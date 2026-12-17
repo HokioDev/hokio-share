@@ -14,7 +14,7 @@ Use a local session on the computer running your app. Install Python 3.9 or newe
 ### Codex
 
 ```sh
-codex plugin marketplace add m-nader90/hokio-share
+codex plugin marketplace add HokioDev/hokio-share
 codex plugin add hokio@hokio-tools
 ```
 
@@ -23,7 +23,7 @@ Start a fresh session. Ask “Use Hokio to share the local preview on port 3000�
 ### Claude Code
 
 ```sh
-claude plugin marketplace add m-nader90/hokio-share
+claude plugin marketplace add HokioDev/hokio-share
 claude plugin install hokio@hokio-tools
 ```
 
@@ -34,7 +34,7 @@ Start a new session and run `/hokio:hokio-share 3000`.
 Clone once outside the app directory. Supply the project directory as the last argument.
 
 ```sh
-git clone https://github.com/m-nader90/hokio-share.git
+git clone https://github.com/HokioDev/hokio-share.git
 python hokio-share/opencode.py /path/to/your/app
 ```
 
@@ -61,7 +61,7 @@ The skill uses your existing Hokio Public URL. It checks the configured port and
 
 ### Install just the skill
 
-With Node.js installed, run this [Skills.sh](https://skills.sh/m-nader90/hokio-share/hokio-share) command in the project folder and choose your coding tool when prompted.
+With Node.js installed, run this [Skills.sh](https://skills.sh/hokiodev/hokio-share/hokio-share) command in the project folder and choose your coding tool when prompted.
 
 ```sh
 npx skills add https://hokio.dev --skill hokio-share
@@ -74,7 +74,7 @@ The command installs the Share skill from Hokio’s domain and checks the archiv
 You need Python 3.9+ and [Hokio](https://hokio.dev/downloads) on the computer running the app. The helper uses only the Python standard library. The skill is free under MIT. Hokio accounts have [plan limits](https://hokio.dev/pricing). A Free account with one assigned Public URL works without MCP.
 
 ```sh
-git clone https://github.com/m-nader90/hokio-share.git
+git clone https://github.com/HokioDev/hokio-share.git
 cd hokio-share
 python install.py both
 ```
