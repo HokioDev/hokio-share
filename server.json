@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.m-nader90/hokio",
+  "title": "Hokio",
+  "description": "Read device status, Public URLs, webhooks and WebSocket links in your Hokio Scale workspace.",
+  "version": "0.1.0",
+  "websiteUrl": "https://hokio.dev/guides/read-only-mcp",
+  "icons": [
+    {
+      "src": "https://hokio.dev/static/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.hokio.top/mcp"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Publish Hokio MCP metadata
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'm-nader90/hokio-share' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: server.json
+          sparse-checkout-cone-mode: false
+      - name: Check public endpoint and metadata
+        run: |
+          jq -e '.name == "io.github.m-nader90/hokio" and .remotes == [{"type":"streamable-http","url":"https://mcp.hokio.top/mcp"}] and (has("packages") | not)' server.json
+          curl -fsS https://mcp.hokio.top/.well-known/oauth-protected-resource/mcp | jq -e '.resource == "https://mcp.hokio.top/mcp"'
+      - name: Verify and run the official publisher with a short-lived GitHub identity
+        run: |
+          curl -fsSL -o publisher.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.34/mcp-publisher_linux_amd64.tar.gz
+          echo "30151c42b54148b753b35822aad96b3c408455adbd253a88a41acf94b00a8692  publisher.tgz" | sha256sum -c -
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
