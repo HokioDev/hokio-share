@@ -1,0 +1,19 @@
+{
+  "name": "hokio",
+  "version": "1.0.0",
+  "description": "Verify an HTTPS preview of a local app and check read-only Hokio workspace links and device status.",
+  "author": {
+    "name": "Hokio",
+    "url": "https://hokio.dev"
+  },
+  "homepage": "https://hokio.dev/#hokio-share",
+  "repository": "https://github.com/m-nader90/hokio-share",
+  "license": "MIT",
+  "keywords": [
+    "localhost",
+    "preview",
+    "https",
+    "webhook",
+    "websocket"
+  ]
+}

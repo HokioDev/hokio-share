@@ -1,0 +1,45 @@
+{
+  "name": "hokio",
+  "version": "1.0.0",
+  "description": "Verify an HTTPS preview of a local app and check read-only Hokio workspace links and device status.",
+  "author": {
+    "name": "Hokio",
+    "url": "https://hokio.dev"
+  },
+  "homepage": "https://hokio.dev/#hokio-share",
+  "repository": "https://github.com/m-nader90/hokio-share",
+  "license": "MIT",
+  "keywords": [
+    "localhost",
+    "preview",
+    "https",
+    "webhook",
+    "websocket"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "interface": {
+    "displayName": "Hokio",
+    "shortDescription": "Share a local app and check its HTTPS link",
+    "longDescription": "Verify an existing Hokio Public URL against a local app on this computer. Local sharing needs Python and a paired Hokio agent. With a Scale workspace, connect through OAuth to check device status and find Public URL, Webhook and WebSocket links.",
+    "developerName": "Hokio",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Verify local previews",
+      "Look up links",
+      "Check devices"
+    ],
+    "websiteURL": "https://hokio.dev",
+    "supportURL": "https://hokio.dev/guides/read-only-mcp",
+    "privacyPolicyURL": "https://hokio.dev/privacy",
+    "termsOfServiceURL": "https://hokio.dev/terms",
+    "defaultPrompt": [
+      "Share my local demo on port 3000 and verify the link.",
+      "Which devices are online in my Hokio workspace?",
+      "Find my Hokio webhook links."
+    ],
+    "brandColor": "#84B6FF",
+    "composerIcon": "./assets/hokio.png",
+    "logo": "./assets/hokio.png"
+  }
+}

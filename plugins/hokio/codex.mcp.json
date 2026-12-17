@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hokio": {
+      "command": "python",
+      "args": [
+        "-I",
+        "server.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

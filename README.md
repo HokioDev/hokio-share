@@ -1,6 +1,54 @@
-# Hokio Share
+# Hokio for Codex, Claude Code and OpenCode
 
-Give someone a working HTTPS link to your local app from Claude Code or Codex. Keep editing on your computer. No deploy step.
+Ask your coding assistant to **share the demo running on port 3000 and verify the link**. Hokio checks the response from your computer against the HTTPS response before returning the URL.
+
+The plugin combines two features.
+
+- **Hokio Share** uses an existing Public URL on your computer. It works on Free without signing into MCP. Start your local app, pair the [Hokio agent](https://hokio.dev/downloads) once with `hokio setup` and keep the app and agent running.
+- **Hokio workspace** uses a local MCP adapter to read device status and Public URL, Webhook and WebSocket links. This optional feature requires [Scale](https://hokio.dev/pricing) and browser consent. It cannot change your links or start a device.
+
+## Install the plugin
+
+Use a local session on the computer running your app. Install Python 3.9 or newer, with `python` on your PATH. On systems that only provide `python3`, use a Python environment with the `python` command. Git is needed to fetch the plugin. You only need one installation method per client.
+
+### Codex
+
+```sh
+codex plugin marketplace add m-nader90/hokio-share
+codex plugin add hokio@hokio-tools
+```
+
+Start a fresh session. Ask “Use Hokio to share the local preview on port 3000” or select `hokio:hokio-share` from the skills list.
+
+### Claude Code
+
+```sh
+claude plugin marketplace add m-nader90/hokio-share
+claude plugin install hokio@hokio-tools
+```
+
+Start a new session and run `/hokio:hokio-share 3000`.
+
+### OpenCode
+
+Clone once outside the app directory. Supply the project directory as the last argument.
+
+```sh
+git clone https://github.com/m-nader90/hokio-share.git
+python hokio-share/opencode.py /path/to/your/app
+```
+
+Reopen the project in OpenCode and run `/hokio-share 3000`. Check the connection with `opencode mcp list`. Keep the clone in place. The installer adds a skills path, one command and one local MCP server to the project's `opencode.json`. It preserves unrelated JSON values and refuses conflicting Hokio entries or JSONC. Keep the generated machine-specific paths out of source control.
+
+## Optional workspace sign-in
+
+Ask “Connect my Hokio workspace with connect_workspace” and review the permissions in your browser. A local callback on `127.0.0.1:19876` completes OAuth with PKCE. The process keeps its short-lived access token in memory. It does not store credentials or use refresh tokens. Ask “Which devices are online?” or “Find the Public URL for my demo device.” Lists return the first 25 items. To clear the in-memory connection, use `disconnect_workspace`. Restarting your assistant also ends the local session. This does not revoke existing links.
+
+Workspace requests go to `mcp.hokio.top` and results are visible to your assistant. Sharing checks your local HTTP endpoint and your public HTTPS endpoint. It does not send the app body through the workspace adapter. Review [Hokio privacy](https://hokio.dev/privacy) and your coding tool's data settings before use.
+
+## Skill-only alternative
+
+If you installed the plugin above, skip this section. The standalone skill has no bundled MCP server.
 
 | In a local session | Type |
 | --- | --- |
@@ -11,7 +59,7 @@ The skill uses your existing Hokio Public URL. It checks the configured port and
 
 **Public access:** the whole app on that port may be reachable. Use test data and a preview intended for others. Avoid admin consoles, secrets and debug servers. The skill returns a link to you and never messages a recipient.
 
-## Install
+### Install just the skill
 
 You need Python 3.9+ and [Hokio](https://hokio.dev/downloads) on the computer running the app. The helper uses only the Python standard library. The skill is free under MIT. Hokio accounts have [plan limits](https://hokio.dev/pricing). A Free account with one assigned Public URL works without MCP.
 
@@ -37,7 +85,7 @@ Use `py -3` on Windows or `python3` on Linux if needed. Choose `claude` or `code
 From the repository root:
 
 ```sh
-python skills/hokio-share/scripts/share.py 3000 --start
+python plugins/hokio/skills/hokio-share/scripts/share.py 3000 --start
 ```
 
 The command writes the verified link to stdout and diagnostics to stderr. Without `--start` it only checks. With `--start`, an installed, stopped standalone URL-only service may start and stay running, even if verification fails. On Windows, an explicit offline response plus no running Hokio process can recover a stale online status. It never installs a service or changes a saved port. If no service is installed, start `hokio run` yourself.

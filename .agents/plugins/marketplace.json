@@ -1,0 +1,20 @@
+{
+  "name": "hokio-tools",
+  "interface": {
+    "displayName": "Hokio"
+  },
+  "plugins": [
+    {
+      "name": "hokio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hokio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

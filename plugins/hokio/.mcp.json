@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hokio": {
+      "command": "python",
+      "args": [
+        "-I",
+        "${CLAUDE_PLUGIN_ROOT}/server.py"
+      ]
+    }
+  }
+}

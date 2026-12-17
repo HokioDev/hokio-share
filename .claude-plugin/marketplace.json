@@ -1,0 +1,17 @@
+{
+  "name": "hokio-tools",
+  "owner": {
+    "name": "Hokio",
+    "url": "https://hokio.dev"
+  },
+  "metadata": {
+    "description": "Share local previews and inspect Hokio links from Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "hokio",
+      "source": "./plugins/hokio",
+      "description": "Verify an HTTPS preview of a local app and check read-only Hokio workspace links and device status."
+    }
+  ]
+}

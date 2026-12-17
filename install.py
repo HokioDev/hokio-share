@@ -4,7 +4,7 @@ from pathlib import Path
 import shutil
 
 SKILL = "hokio-share"
-SOURCE = Path(__file__).resolve().parent / "skills" / SKILL
+SOURCE = Path(__file__).resolve().parent / "plugins" / "hokio" / "skills" / SKILL
 FILES = ("SKILL.md", "agents/openai.yaml", "scripts/share.py")
 
 
