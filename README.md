@@ -61,13 +61,13 @@ The skill uses your existing Hokio Public URL. It checks the configured port and
 
 ### Install just the skill
 
-For a project with Node.js and Git, run this [Skills.sh](https://skills.sh/m-nader90/hokio-share/hokio-share) command in the project folder and choose your coding tool when prompted.
+With Node.js installed, run this [Skills.sh](https://skills.sh/m-nader90/hokio-share/hokio-share) command in the project folder and choose your coding tool when prompted.
 
 ```sh
-npx skills add m-nader90/hokio-share --skill hokio-share
+npx skills add https://hokio.dev --skill hokio-share
 ```
 
-The command installs the Share skill only. You still need a paired Hokio agent and a running local app. For optional read-only workspace access, see [Hokio in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.m-nader90%2Fhokio/versions/latest) and the [Scale setup guide](https://hokio.dev/guides/read-only-mcp).
+The command installs the Share skill from Hokio’s domain and checks the archive against its SHA-256 digest. It does not install the full plugin. You still need a paired Hokio agent and a running local app. For optional read-only workspace access, see [Hokio in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/dev.hokio%2Fhokio/versions/latest) and the [Scale setup guide](https://hokio.dev/guides/read-only-mcp).
 
 ### Alternative installation without Node.js
 
@@ -105,6 +105,10 @@ The command writes the verified link to stdout and diagnostics to stderr. Withou
 - **Verification:** a safe HTTP GET path must return 200 and a stable non-empty body up to 4 MiB. Redirects are never followed. If your app generates different HTML per request, use `--path /health` for a deterministic public endpoint. Only that path is verified. The check accepts an intact HTML document with a recognized Cloudflare analytics suffix. The skill adds no scripts to your app.
 - **Optional Hokio MCP:** if connected and authorized, the assistant can use `list_public_url_links`, `get_public_url` and `get_device_status` to match a named workspace link and pass its address as `--expect-url`. The helper checks it against the local agent before any network request. MCP access is read-only. Local sharing works independently.
 - **Uninstall:** remove only the installed `hokio-share` folder under `~/.claude/skills` or `~/.agents/skills`. This leaves your Hokio profile and public link alone.
+
+## MCP Registry
+
+The primary record is [dev.hokio/hokio](https://registry.modelcontextprotocol.io/v0.1/servers/dev.hokio%2Fhokio/versions/latest). The root server.json describes the hosted read-only service, which has a separate version from the coding plugin. Publishing it requires domain verification. The manual GitHub workflow targets only the previous GitHub namespace in registry/github.
 
 ## Development
 
