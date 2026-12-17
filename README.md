@@ -1,0 +1,53 @@
+# Hokio Share
+
+Give someone a working HTTPS link to your local app from Claude Code or Codex. Keep editing on your computer. No deploy step.
+
+| In a local session | Type |
+| --- | --- |
+| Claude Code | `/hokio-share 3000` |
+| Codex | `$hokio-share 3000` |
+
+The skill uses your existing Hokio Public URL. It checks the configured port and compares a local GET with a real HTTPS GET before returning a link. An “online” status alone is insufficient.
+
+**Public access:** the whole app on that port may be reachable. Use test data and a preview intended for others. Avoid admin consoles, secrets and debug servers. The skill returns a link to you and never messages a recipient.
+
+## Install
+
+You need Python 3.9+ and [Hokio](https://hokio.dev/downloads) on the computer running the app. The helper uses only the Python standard library. The skill is free under MIT. Hokio accounts have [plan limits](https://hokio.dev/pricing). A Free account with one assigned Public URL works without MCP.
+
+```sh
+git clone https://github.com/m-nader90/hokio-share.git
+cd hokio-share
+python install.py both
+```
+
+Use `py -3` on Windows or `python3` on Linux if needed. Choose `claude` or `codex` instead of `both` to install just one. The installer copies three files into each selected personal skills folder. It leaves modified installations untouched. Start a new session to pick up the skill.
+
+## Try it with a safe local app
+
+1. In the checkout, run `python examples/preview.py 3000`. Use an available port that matches your Hokio profile. The sample serves only a color picker on loopback and stops after 30 minutes.
+2. **First time only:** [create a free account](https://hokio.dev/signup), verify your email and run `hokio setup` in your own terminal. Enter the pairing code privately, choose Public URL if asked and enter the same port. Run `hokio run` in a separate terminal, or use an already installed Hokio service. Skip pairing if `hokio status` already shows the right target.
+3. Ask your local assistant with the command above. Open the resulting link on another network and compare the build code shown in the page with the one in your terminal. Try the three colors.
+4. Keep your app and Hokio running while sharing. Ctrl+C stops the sample. The link stays assigned. If the agent remains online, a different app started on the same port could become public too. Only stop a dedicated service you own with `hokio service stop` if it is safe to stop everything it serves.
+
+[Public URL guide](https://hokio.dev/guides/local-url) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Codex skills](https://developers.openai.com/codex/skills/)
+
+## Terminal and troubleshooting
+
+From the repository root:
+
+```sh
+python skills/hokio-share/scripts/share.py 3000 --start
+```
+
+The command writes the verified link to stdout and diagnostics to stderr. Without `--start` it only checks. With `--start`, an installed, stopped standalone URL-only service may start and stay running, even if verification fails. On Windows, an explicit offline response plus no running Hokio process can recover a stale online status. It never installs a service or changes a saved port. If no service is installed, start `hokio run` yourself.
+
+- **Pairing:** `--setup` is an optional interactive shortcut in your own terminal for an unconfigured profile. Authentication still requires you. Never paste connection codes into a chat.
+- **Port mismatch:** run your preview on the configured port or deliberately configure a separate environment. The helper refuses silent changes.
+- **Verification:** a safe HTTP GET path must return 200 and a stable non-empty body up to 4 MiB. Redirects are never followed. If your app generates different HTML per request, use `--path /health` for a deterministic public endpoint. Only that path is verified. The check accepts an intact HTML document with a recognized Cloudflare analytics suffix. The skill adds no scripts to your app.
+- **Optional Hokio MCP:** if connected and authorized, the assistant can use `list_public_url_links`, `get_public_url` and `get_device_status` to match a named workspace link and pass its address as `--expect-url`. The helper checks it against the local agent before any network request. MCP access is read-only. Local sharing works independently.
+- **Uninstall:** remove only the installed `hokio-share` folder under `~/.claude/skills` or `~/.agents/skills`. This leaves your Hokio profile and public link alone.
+
+## Development
+
+Run `python -m unittest discover -s tests -v`. Tests use an ephemeral loopback server and simulated agent and edge responses. They do not need Hokio credentials or a public tunnel.

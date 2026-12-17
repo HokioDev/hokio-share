@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hokio Share"
+  short_description: "Share and verify a local app over HTTPS"
+  default_prompt: "Use $hokio-share to share my local app on port 3000 and verify the public link."
