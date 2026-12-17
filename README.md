@@ -61,6 +61,16 @@ The skill uses your existing Hokio Public URL. It checks the configured port and
 
 ### Install just the skill
 
+For a project with Node.js and Git, run this [Skills.sh](https://skills.sh/m-nader90/hokio-share/hokio-share) command in the project folder and choose your coding tool when prompted.
+
+```sh
+npx skills add m-nader90/hokio-share --skill hokio-share
+```
+
+The command installs the Share skill only. You still need a paired Hokio agent and a running local app. For optional read-only workspace access, see [Hokio in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.m-nader90%2Fhokio/versions/latest) and the [Scale setup guide](https://hokio.dev/guides/read-only-mcp).
+
+### Alternative installation without Node.js
+
 You need Python 3.9+ and [Hokio](https://hokio.dev/downloads) on the computer running the app. The helper uses only the Python standard library. The skill is free under MIT. Hokio accounts have [plan limits](https://hokio.dev/pricing). A Free account with one assigned Public URL works without MCP.
 
 ```sh
